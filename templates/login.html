@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}| Login{% endblock %}
+{% block content %}
+<div class="login-wrap">
+    <div class="login-box">
+        <h1>🛡️ FareGuard</h1>
+        <p>AI-Powered Kombi Fare Enforcement</p>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <a href="{{ url_for('report') }}" class="public-link">Submit a fare report (public)</a>
+        <a href="{{ url_for('fare_check') }}" class="public-link">Check official fares (public)</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}| Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-num">{{ total_reports }}</div>
+        <div class="stat-label">Total Reports</div>
+    </div>
+    <div class="stat-card warning">
+        <div class="stat-num">{{ pending }}</div>
+        <div class="stat-label">Pending Review</div>
+    </div>
+    <div class="stat-card danger">
+        <div class="stat-num">{{ flagged }}</div>
+        <div class="stat-label">Flagged Kombis</div>
+    </div>
+    <div class="stat-card dark">
+        <div class="stat-num">{{ suspended }}</div>
+        <div class="stat-label">Suspended</div>
+    </div>
+</div>
+<h3>Recent Reports</h3>
+<table class="table">
+    <thead>
+        <tr><th>Kombi</th><th>Driver</th><th>Route</th><th>Reported</th><th>Official</th><th>Overcharge</th><th>Student</th><th>Status</th><th>Time</th></tr>
+    </thead>
+    <tbody>
+        {% for r in recent_reports %}
+        <tr>
+            <td>{{ r.registration }}</td>
+            <td>{{ r.driver_name }}</td>
+            <td>{{ r.route_name }}</td>
+            <td>${{ "%.2f"|format(r.reported_fare) }}</td>
+            <td>${{ "%.2f"|format(r.official_fare) }}</td>
+            <td class="{% if r.overcharge_amount > 0 %}text-danger{% endif %}">${{ "%.2f"|format(r.overcharge_amount) }}</td>
+            <td>{{ '✅' if r.is_student else '—' }}</td>
+            <td><span class="badge badge-{{ r.status.lower() }}">{{ r.status }}</span></td>
+            <td>{{ r.report_time.strftime('%d %b %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('reports') }}" class="btn">View All Reports →</a>
+{% endblock %}

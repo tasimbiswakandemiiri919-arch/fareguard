@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}| Routes{% endblock %}
+{% block content %}
+<h2>Routes & Official Fares</h2>
+<table class="table">
+    <thead>
+        <tr><th>Route</th><th>From</th><th>To</th><th>Official Fare</th><th>Student Fare</th></tr>
+    </thead>
+    <tbody>
+        {% for r in routes %}
+        <tr>
+            <td>{{ r.route_name }}</td>
+            <td>{{ r.origin }}</td>
+            <td>{{ r.destination }}</td>
+            <td>${{ "%.2f"|format(r.official_fare) }}</td>
+            <td>${{ "%.2f"|format(r.student_fare) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

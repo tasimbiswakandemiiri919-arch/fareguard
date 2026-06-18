@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}| Check Fares{% endblock %}
+{% block content %}
+
+<h4 class="fw-bold mb-4"><i class="fas fa-search me-2"></i>Official Kombi Fares</h4>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body py-2">
+        <input type="text" id="search" class="form-control" placeholder="Search by registration, driver, or route...">
+    </div>
+</div>
+
+<div class="row g-3" id="kombi-list">
+    {% for k in kombis %}
+    <div class="col-md-6 kombi-card">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h6 class="fw-bold mb-0">{{ k.registration }}</h6>
+                        <small class="text-muted">{{ k.driver_name }}</small>
+                    </div>
+                    {% if k.status == 'Trusted' %}
+                    <span class="badge badge-trusted text-white"><i class="fas fa-medal me-1"></i>Trusted</span>
+                    {% elif k.status == 'Warned' %}
+                    <span class="badge badge-warned text-white"><i class="fas fa-exclamation-triangle me-1"></i>Warned</span>
+                    {% elif k.status == 'Suspended' %}
+                    <span class="badge badge-suspended text-white"><i class="fas fa-ban me-1"></i>Suspended</span>
+                    {% else %}
+                    <span class="badge badge-active text-white">Active</span>
+                    {% endif %}
+                </div>
+
+                <p class="text-muted small mb-2"><i class="fas fa-route me-1"></i>{{ k.route_name }}</p>
+
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <div class="rounded p-2 text-center" style="background:#e8f5e9;">
+                            <small class="text-muted d-block">Official Fare</small>
+                            <strong class="text-success">${{ "%.2f"|format(k.official_fare) }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="rounded p-2 text-center" style="background:#fff8e1;">
+                            <small class="text-muted d-block">Student Fare</small>
+                            <strong style="color:#e67e22;">${{ "%.2f"|format(k.student_fare) }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-1">
+                    <small class="text-muted">Trust Score: {{ k.trust_score }}/100</small>
+                    <div class="trust-bar mt-1">
+                        <div class="trust-fill" style="width:{{ k.trust_score }}%; background:{% if k.trust_score > 70 %}#2ecc71{% elif k.trust_score > 40 %}#f5a623{% else %}#c0392b{% endif %};"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('search').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.kombi-card').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}

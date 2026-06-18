@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align:center; padding: 2rem 0 1.5rem;">
+    <h1 style="font-size:2rem; color:#1a1a2e;">🛡️ FareGuard Zimbabwe</h1>
+    <p style="color:#6b7280; margin-top:0.5rem;">AI-powered kombi fare protection for students and commuters</p>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="number" style="color:#d97706;">{{ pending }}</div>
+        <div class="label">Pending Reports</div>
+    </div>
+    <div class="stat-card">
+        <div class="number" style="color:#dc2626;">{{ flagged }}</div>
+        <div class="label">Flagged Overcharges</div>
+    </div>
+    <div class="stat-card">
+        <div class="number" style="color:#7c3aed;">{{ suspended }}</div>
+        <div class="label">Suspended Kombis</div>
+    </div>
+    <div class="stat-card">
+        <div class="number" style="color:#059669;">{{ trusted }}</div>
+        <div class="label">Trusted Kombis</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📋 Recent Reports</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Kombi</th>
+                <th>Driver</th>
+                <th>Route</th>
+                <th>Reported Fare</th>
+                <th>Official Fare</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for r in recent %}
+        <tr>
+            <td><strong>{{ r.kombi_registration }}</strong></td>
+            <td>{{ r.driver_name or '—' }}</td>
+            <td>{{ r.route_name or '—' }}</td>
+            <td style="color:{% if r.is_flagged %}#dc2626{% else %}inherit{% endif %}; font-weight:600">${{ '%.2f'|format(r.reported_fare) }}</td>
+            <td>${{ '%.2f'|format(r.official_fare) }}</td>
+            <td><span class="badge badge-info">{{ r.passenger_type }}</span></td>
+            <td>
+                {% if r.is_flagged %}
+                <span class="badge badge-danger">⚠️ Flagged</span>
+                {% elif r.status == 'Verified' %}
+                <span class="badge badge-success">Verified</span>
+                {% else %}
+                <span class="badge badge-secondary">Pending</span>
+                {% endif %}
+            </td>
+            <td style="color:#6b7280; font-size:0.8rem;">{{ r.report_time.strftime('%d %b %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">📋</div>
+        <h2>Report Overcharge</h2>
+        <p style="color:#6b7280; font-size:0.88rem; margin-bottom:1rem;">Submit an anonymous report if a kombi overcharged you</p>
+        <a href="/report" class="btn btn-primary">Report Now</a>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem; margin-bottom:0.5rem;">💰</div>
+        <h2>Check Official Fares</h2>
+        <p style="color:#6b7280; font-size:0.88rem; margin-bottom:1rem;">View government-approved fares for all routes</p>
+        <a href="/fares" class="btn btn-primary">View Fares</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}| Kombis{% endblock %}
+{% block content %}
+<h2>Kombi Management</h2>
+<table class="table">
+    <thead>
+        <tr><th>Registration</th><th>Driver</th><th>Route</th><th>Reports</th><th>Status</th><th>Trusted</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for k in kombis %}
+        <tr>
+            <td>{{ k.registration }}</td>
+            <td>{{ k.driver_name }}</td>
+            <td>{{ k.route_name }}</td>
+            <td>{{ k.report_count }}</td>
+            <td><span class="badge badge-{{ k.status.lower() }}">{{ k.status }}</span></td>
+            <td>{{ '🏅' if k.trusted_badge else '—' }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('update_status', kombi_id=k.kombi_id) }}" style="display:inline">
+                    <select name="status">
+                        <option>Active</option>
+                        <option>Flagged</option>
+                        <option>Suspended</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

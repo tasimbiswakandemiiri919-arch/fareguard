@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}| AI Risk Analysis{% endblock %}
+{% block content %}
+<h2>🤖 AI Risk Analysis</h2>
+<p>Kombis ranked by overcharging risk score, calculated from report history and overcharge amounts.</p>
+<table class="table">
+    <thead>
+        <tr><th>Rank</th><th>Registration</th><th>Driver</th><th>Risk Score</th><th>Risk Level</th></tr>
+    </thead>
+    <tbody>
+        {% for r in results %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.registration }}</td>
+            <td>{{ r.driver_name }}</td>
+            <td>
+                <div class="risk-bar">
+                    <div class="risk-fill risk-{{ r.risk_level.lower() }}" style="width:{{ r.risk_score }}%"></div>
+                </div>
+                {{ r.risk_score }}/100
+            </td>
+            <td><span class="badge badge-risk-{{ r.risk_level.lower() }}">{{ r.risk_level }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

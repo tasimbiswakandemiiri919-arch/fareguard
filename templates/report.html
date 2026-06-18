@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}| Report Overcharge{% endblock %}
+{% block content %}
+<div class="public-page">
+    <h2>🛡️ FareGuard — Report a Fare Overcharge</h2>
+    <p>Your report is anonymous. Help protect fellow commuters.</p>
+    <form method="POST" class="report-form">
+        <label>Select Kombi</label>
+        <select name="kombi_id" required>
+            <option value="">-- Select kombi registration --</option>
+            {% for k in kombis %}
+            <option value="{{ k.kombi_id }}">{{ k.registration }} — {{ k.driver_name }}</option>
+            {% endfor %}
+        </select>
+        <label>Fare You Were Charged ($)</label>
+        <input type="number" name="reported_fare" step="0.01" min="0" placeholder="e.g. 2.00" required>
+        <label>
+            <input type="checkbox" name="is_student"> I am a student (claiming student discount)
+        </label>
+        <button type="submit" class="btn">Submit Report</button>
+    </form>
+    <hr>
+    <a href="{{ url_for('fare_check') }}">Check official fares →</a>
+</div>
+{% endblock %}

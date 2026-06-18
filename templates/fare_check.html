@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}| Fare Check{% endblock %}
+{% block content %}
+<div class="public-page">
+    <h2>🛡️ Official Fare Checker</h2>
+    <p>Check the official government-approved fares for all routes.</p>
+    <table class="table">
+        <thead>
+            <tr><th>Route</th><th>From</th><th>To</th><th>Official Fare</th><th>Student Fare</th></tr>
+        </thead>
+        <tbody>
+            {% for r in routes %}
+            <tr>
+                <td>{{ r.route_name }}</td>
+                <td>{{ r.origin }}</td>
+                <td>{{ r.destination }}</td>
+                <td>${{ "%.2f"|format(r.official_fare) }}</td>
+                <td>${{ "%.2f"|format(r.student_fare) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('report') }}">Report an overcharge →</a>
+</div>
+{% endblock %}

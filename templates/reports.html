@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}| Reports{% endblock %}
+{% block content %}
+<h2>All Reports</h2>
+<table class="table">
+    <thead>
+        <tr><th>#</th><th>Kombi</th><th>Driver</th><th>Route</th><th>Reported</th><th>Official</th><th>Overcharge</th><th>Student</th><th>Status</th><th>Time</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for r in reports %}
+        <tr>
+            <td>{{ r.report_id }}</td>
+            <td>{{ r.registration }}</td>
+            <td>{{ r.driver_name }}</td>
+            <td>{{ r.route_name }}</td>
+            <td>${{ "%.2f"|format(r.reported_fare) }}</td>
+            <td>${{ "%.2f"|format(r.official_fare) }}</td>
+            <td class="{% if r.overcharge_amount > 0 %}text-danger{% endif %}">${{ "%.2f"|format(r.overcharge_amount) }}</td>
+            <td>{{ '✅' if r.is_student else '—' }}</td>
+            <td><span class="badge badge-{{ r.status.lower() }}">{{ r.status }}</span></td>
+            <td>{{ r.report_time.strftime('%d %b %H:%M') }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('update_report', report_id=r.report_id) }}" style="display:inline">
+                    <select name="status">
+                        <option>Pending</option>
+                        <option>Verified</option>
+                        <option>Dismissed</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
